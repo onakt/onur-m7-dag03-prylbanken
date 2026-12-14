@@ -18,8 +18,16 @@ export default function App() {
   function hanteraToggle(id: number) {
     setFavoriter(toggleFavorit(favoriter, id));
   }
+
+  // Bonus: Nollställ favoriter
+  function nollstallFavoriter() {
+    // Uppdatera state till en tom lista
+    setFavoriter([]);
+  }
+
   return (
-    <Layout antalFavoriter={favoriter.length}>
+    // Skicka ned funktionen som nollställer favoriter till Layout
+    <Layout antalFavoriter={favoriter.length} onNollstall={nollstallFavoriter}>
       <Prylar prylar={prylar} favoriter={favoriter} onToggleFavorit={hanteraToggle} />
       <Card rubrik="Så funkar det">
         <ol>
