@@ -7,7 +7,6 @@ type HeaderProps = {
 };
 
 export default function Header({ antalFavoriter }: HeaderProps) {
-  void antalFavoriter;
   return (
     <header className="header">
       <div>
@@ -19,6 +18,7 @@ export default function Header({ antalFavoriter }: HeaderProps) {
         <a href="#prylar">Prylar</a>
         <a href="#om-oss">Om oss</a>
       </nav>
+      <p className="header__favoriter" aria-live="polite">Favoriter: {antalFavoriter}</p>
     </header>
   );
 }
