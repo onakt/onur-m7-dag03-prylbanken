@@ -29,6 +29,9 @@ export default function PrylKort({ pryl, favorit, onToggleFavorit }: PrylKortPro
       <p className={styles.pris}>{formatPris(pryl.prisPerDag)} per dag</p>
       <StatusBadge ledig={pryl.ledig} />
       <Button disabled={!pryl.ledig}>Låna</Button>
+      <Button variant="sekundar" pressed={favorit} etikett={`Favorit: ${pryl.namn}`} onClick={() => onToggleFavorit(pryl.id)}>
+        {favorit ? "♥" : "♡"}
+      </Button>
     </article>
   );
 }
